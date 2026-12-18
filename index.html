@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Open in Obsidian</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; margin: 3em 1.5em; text-align: center; color: #222; }
+  #note { color: #666; word-break: break-all; }
+  a { display: inline-block; padding: .8em 1.4em; border-radius: .5em; background: #7c3aed; color: #fff; text-decoration: none; }
+</style>
+<p id="note"></p>
+<p><a id="go" href="#">Open in Obsidian</a></p>
+<script>
+  // https://othijssens.github.io/open/[?vault=<name>]#<vault path, .md optional>
+  // The path rides in the fragment, which the browser never sends to the server.
+  const file = decodeURIComponent(location.hash.slice(1)).replace(/\.md$/, "");
+  const vault = new URLSearchParams(location.search).get("vault") || "olivio";
+  const query = "vault=" + encodeURIComponent(vault) + "&file=" + encodeURIComponent(file);
+  const url = /Android/i.test(navigator.userAgent)
+    ? "intent://open?" + query + "#Intent;scheme=obsidian;package=md.obsidian;end"
+    : "obsidian://open?" + query;
+  document.getElementById("note").textContent = file;
+  document.getElementById("go").href = url;
+  if (file) location.replace(url);
+</script>
+</html>
